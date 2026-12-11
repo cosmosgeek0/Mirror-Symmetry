@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\gr}{\operatorname{gr}}
+\title{A compatibility obstruction for rational Stokes lifts\ in noncommutative Hodge theory\\[4pt]\large A note toward MathDB \#408863}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 (revised)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The full Katzarkov--Kontsevich--Pantev mirror comparison involves a lattice in a meromorphic connection and a rational Stokes-filtered local system, with a single isomorphism preserving both. We construct two pure rational noncommutative Hodge structures of exponential type and rank four with the same complex connection and lattice, isomorphic rational Stokes-filtered local systems, and individually isomorphic regular graded Hodge factors, but with no simultaneous isomorphism. The construction uses a nonzero Stokes coupling and a deformation of opposed rank-two filtrations; purity follows by openness at a tensor-product point. We also give a rank-three family of pure polarized examples with the same rational total monodromy and formal factors but distinct complex Stokes data. Conversely, when each distinct exponential factor has multiplicity one, a complex lattice comparison and rational Stokes structures on both sides suffice for existence of a rational comparison. An additional real polarized rank-three example has rationalizable total monodromy but no rational Stokes form. The rank-four examples admit no nonzero real weight-zero symmetric pairing compatible with the lattice; their monodromy also distinguishes them from the intended Fano geometry. A conditional monodromy-generation criterion quantifies the remaining rational comparison. For Picard-rank-one Fano threefolds under Property O and the stated exponential-type and Gamma conjecture I hypotheses, the existence of a rational Stokes form suffices to establish Stokes rationality of the Gamma-framed system, and a complex lattice comparison then lifts after scalar normalization. These are statements about the lifting problem, not a disproof or solution of the geometric mirror conjecture.
+\end{abstract}
+
+\section{The comparison problem and conventions}
+MathDB \#408863 (prize register JSP-001072) asks for the full Hodge-theoretic mirror comparison of Katzarkov, Kontsevich and Pantev (KKP) \cite{mathdb,prize,kkp}. In the formulation of \cite[\S3]{kkp}, the A-side quantum connection and the B-side Landau--Ginzburg connection must be compared together with their lattices at the irregular singularity, rational structures and Stokes filtrations, with appropriate parameter dependence. The numerical Landau--Ginzburg Hodge-number identities are necessary tests, not a substitute for an isomorphism of these data. For numerical results see \cite{cp,hl}; for an integral geometric comparison under toric mirror hypotheses see \cite[Theorem 4.11]{iritani}.
+
+We use the unpolarized weight-zero rational nc-Hodge category of \cite[Definition 2.5]{kkp}, concentrating all parity in degree zero in the abstract examples (the parity can also be shifted). KKP Definition~2.5 imposes no polarization; the geometric A-model uses a dimension-shifted parity. Write a triple as $(H,\nabla,E_{\Q})$, suppressing the identification of $E_{\Q}\otimes\C$ with the flat local system of $\nabla$ on $\C^*$. Here $H$ is an algebraic vector bundle on $\mathbb A^1_u$, $\nabla$ has pole order at most two at zero and is regular singular at infinity on the localized module, and the Stokes filtration is defined over $\Q$. Purity means that gluing the lattice to its reflected conjugate using the real local system gives a trivial holomorphic bundle on $\mathbb P^1$. An isomorphism preserves the connection, lattice and rational local system simultaneously. It then preserves the growth-defined Stokes filtration. We use exponential type: formally at zero the lattice with connection is a direct sum of exponential twists of regular singular lattices. For a chosen convention an exponential rank-one factor has horizontal section $e^{-c/u}$; changing the sign of every label does not affect any argument below.
+
+We use the following established ingredients, stating their relevant scope explicitly. For a finite set of distinct exponential factors with a generic ordering direction, the irregular Riemann--Hilbert equivalence identifies the localized connections with Stokes data. In the two-sector presentation for exponential type, the data are two opposite block triangular invertible transition matrices between split sectors; morphisms are pairs of block diagonal maps intertwining these transitions. See \cite[\S\S2.7--2.8]{sabbah} and \cite[\S2, Proposition 2.9]{hs}. The total monodromy in our convention is $\Sigma^{-1}\Sigma'$ (reversing the convention replaces it by its inverse up to conjugation). A regular singular extension at infinity algebraizes these connections. The KKP classification by regular factors and rational gluing maps \cite[Theorem 2.35]{kkp} is the underlying framework for our comparison. In using it one must check opposedness of the assembled object, rather than infer it solely from the regular factors. Formal lattices in a fixed localized connection descend uniquely to actual lattices by finite jets, as in \cite[Lemma 2.37]{kkp}. At infinity we impose regular singularity: a local irregular connection can be glued to a logarithmic extension of its local system on the complement, and the resulting meromorphic connection on the sphere is algebraic by GAGA. Full faithfulness of this extension for localized objects follows from the regular-singular Riemann--Hilbert correspondence at infinity. We will give the finite-jet argument explicitly for the modification used below.
+
+We also use the following weight-zero case of the positivity theorem in \cite[\S4.1, Theorem 4.3]{sabbah}: take a real block triangular invertible $\Sigma$ defined over a subfield of $\R$, use $\Sigma'=\Sigma^T$, and take the specified Deligne--Malgrange lattice $DM^{-1/2}$. If each diagonal block $\Sigma_{ii}+\Sigma_{ii}^T$ has zero kernel and $\Sigma+\Sigma^T$ is positive semidefinite, the result is a pure polarized nc-Hodge structure. In the examples using this theorem directly the diagonal blocks are identities, the regular monodromies are identities, and the canonical regular lattices in horizontal coordinates are the residue-zero lattices. The weight-zero purity convention is precisely the triviality convention above. We do not assume that every pure nc-Hodge structure is polarized.
+
+\section{The lifting criterion and a multiplicity-one theorem}
+Let $M=H[u^{-1}]$ denote the localized complex connection. If two structures admit a complex isomorphism preserving their lattices, transport the second structure by it to the first $M,H$. Denote the two embedded rational Stokes systems by $E,E'$. Define
+\[
+ G=\Aut_{\C,\nabla}(M),\qquad G_H=\{a\in G:aH=H\},\qquad
+ G_E=\{a\in G:aE=E\}.
+\]
+Here equality of rational local systems means equality as subsystems of the same complex flat local system, not just equality of ranks.
+
+\begin{proposition}\label{prop:coset}
+If both $E$ and $E'$ satisfy Stokes rationality, there exists $g\in G$ with $gE=E'$. A full comparison exists if and only if
+\begin{equation}\label{eq:coset}
+ G_H\cap gG_E\ne\varnothing.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use rational bases in the two-sector Stokes presentations over $\Q$. The block diagonal pairs of maps intertwining both transition matrices form a finite-dimensional $\Q$-vector space, cut out by linear equations over $\Q$. Its scalar extension to $\C$ is the complex morphism space. The two complex objects are isomorphic, since both are the Stokes object of $M$. Invertibility of all blocks is the nonvanishing of their determinant product, a polynomial on this rational vector space. This polynomial is not identically zero, by the complex isomorphism. A nonzero polynomial over an infinite field cannot vanish on all rational tuples (induct on the number of coordinates), so the space contains an invertible rational morphism. By irregular Riemann--Hilbert, with the regular singular extension at infinity, this yields $g\in G$. All elements of $G$ carrying $E$ to $E'$ are exactly $gG_E$. Requiring preservation of $H$ gives \eqref{eq:coset}.
+\end{proof}
+
+\begin{theorem}\label{thm:one}
+Suppose two rational exponential-type nc-Hodge structures admit a complex lattice-preserving horizontal isomorphism. Suppose both rational systems satisfy Stokes rationality. If every distinct formal exponential factor has multiplicity one, then a rational lattice-preserving horizontal isomorphism exists. The same conclusion holds in arbitrary multiplicity if the lattices are the canonical Deligne--Malgrange lattices for the same cutoff.
+\end{theorem}
+\begin{proof}
+After transport as above, a meromorphic automorphism of $M$ preserves its formal decomposition by distinct exponents. In rank one its restriction to each summand is scalar: in a formal basis, horizontality of the multiplier gives $da=0$, hence $a\in\C^*$. It therefore preserves every rank-one formal lattice. By exponential type the lattice splits in these summands, so every $g\in G$ preserves its formal completion. Preservation of the actual lattice follows from faithful detection of lattice membership by completion at zero, and no condition remains away from zero. Thus $G_H=G$. For a canonical Deligne--Malgrange lattice this equality follows instead from its functoriality. Apply Proposition~\ref{prop:coset}.
+\end{proof}
+\begin{remark}
+This is an existence statement, not rationality of a specified mirror map. For example, if the graph of nonzero off-diagonal Stokes entries is connected in multiplicity one, the two-sector equations force all scalar automorphisms to coincide: the diagonal transitions equate the two sector scalars for each label, and any nonzero entry equates the corresponding label scalars. Thus one scalar normalization is the only remaining choice at that fiber. No rationality of the A-side Stokes filtration is deduced by Theorem~\ref{thm:one}; it is a hypothesis. The argument also does not identify parameter monodromy or a family isomorphism.
+\end{remark}
+
+\section{A rank-four obstruction with fixed complex lattice}
+\begin{theorem}\label{thm:four}
+There exist two pure rational exponential-type nc-Hodge structures of rank four with the following properties:
+\begin{enumerate}
+\item Their complex lattice with connection is identical, and their rational local systems span the same real local system.
+\item Their rational Stokes-filtered local systems are isomorphic. For each of the two distinct exponential labels, their regular graded lattice and rational local system, considered together after removing the exponential twist, are isomorphic as pure regular nc-Hodge structures.
+\item The full nc-Hodge structures are not isomorphic, even without imposing preservation of a polarization.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\textit{Step 1: A coupled base connection.} Fix two distinct exponents, for example $0,1$, and choose a generic ordering direction. Use the rank-two Stokes data
+\[
+ S_b=\begin{pmatrix}1&0\\b&1\end{pmatrix},\qquad S_b'=S_b^T,\qquad b\in\{1,2\}.
+\]
+The symmetric sum has eigenvalues $2-b,2+b$, both nonnegative for either choice. Its diagonal blocks satisfy the required nondegeneracy condition. Write $S=S_b$ for either fixed choice in the rest of the proof. By the positivity theorem recalled in Section~1 these data with the canonical lattice give a pure rational weight-zero structure $N=(H_N,\nabla_N,E_N)$. Each regular graded piece has rank one, trivial monodromy and residue-zero lattice. Put $V=\C^2$ with trivial connection and set $M=H_N[u^{-1}]\otimes V$, $H_*=H_N\otimes V$. Its Stokes matrices are $S\otimes I_2$ and $S^T\otimes I_2$. In particular every complex meromorphic horizontal automorphism of $M$ acts as $\id\otimes A$, $A\in\GL_2(\C)$. Indeed, write the two sector maps as $\operatorname{diag}(A_1,A_2)$ and $\operatorname{diag}(B_1,B_2)$. The identity diagonal transitions give $A_i=B_i$; the off-diagonal block $bI_2$ in the first transition forces $bA_1=bA_2$, hence $A_1=A_2$. The same argument with arbitrary (not necessarily invertible) block maps gives $\End_{\C,\nabla}(M)=\id\otimes\operatorname{Mat}_2(\C)$. Conversely every common $A$ is an automorphism. The Stokes equivalence gives the assertion for $M$ itself. No exchange of labels is possible at distinct fixed exponents.
+
+\textit{Step 2: Two rational structures.} Let
+\[
+ \alpha=\sqrt{2},\qquad g=\operatorname{diag}(\alpha,1),\qquad
+ E=E_N\otimes_{\Q}\Q^2,\qquad E'=E_N\otimes_{\Q}g\Q^2,
+\]
+where the latter expressions are embedded using the fixed flat identification. The map $\id\otimes g$ is an isomorphism of their rational Stokes systems. All Stokes subspaces are defined over the indicated rational forms, and both forms induce the same real local system. In each formal graded space choose the horizontal coordinates coming from the corresponding rational basis of $E_N$ and the standard basis of $V$. This fixes the relation between the formal and Stokes coordinates.
+
+\textit{Step 3: Regular lattices and independent comparisons.} For a small real rational parameter $r$ set
+\[
+ q_r=\begin{pmatrix}r&-1\\1&0\end{pmatrix},\qquad
+ h_r=gq_r=\begin{pmatrix}\alpha r&-\alpha\\1&0\end{pmatrix}.
+\]
+The matrix $q_r$ has determinant one and rational entries; hence $h_r\Q^2=g\Q^2$. Its eigenvalues are
+\[
+ \lambda_r^{\pm}=\frac{\alpha r\pm i\sqrt{4\alpha-\alpha^2r^2}}{2}.
+\]
+For $|r|<2/\sqrt{\alpha}$ they are nonreal and conjugate. Define $L_r=\C(\lambda_r^+,1)$ and $L_r^- =\C(\lambda_r^-,1)=\overline{L_r}$ for real $r$. They span $V$ as a direct sum. In the regular rank-two flat space take the lattice
+\[
+ K_r=u^{-1}L_r[[u]]\oplus uL_r^-[[u]],
+\]
+where $L[[u]]=L\otimes_\C\C[[u]]$. It is stable under $u\,d/du$ and is a residue-integral regular lattice. It is pure for either real form: in constant horizontal coordinates the corresponding holomorphic lattice has frame $u^{-1}v_+,uv_-$, for $v_- =\overline{v_+}$. After reflection $u\mapsto 1/\bar u$ and conjugation the outside frame is $uv_-,u^{-1}v_+$, so the same two sections form a global frame of the glued bundle. Equivalently the underlying opposed decomposition has Hodge types $(1,-1),(-1,1)$. Since $h_r$ preserves its two eigenlines, it maps the lattice $K_r$ to itself and carries the rational form $\Q^2$ to $g\Q^2$. Thus it gives the claimed independent regular-factor comparison at parameter $r$.
+
+\textit{Step 4: A common algebraic lattice.} Prescribe the formal lattice of $M$ to be the direct sum of the two original exponential twists of $K_0$ and $K_r$, respectively, in the fixed formal decomposition of Step 1. Call this lattice $\widehat H_r$. With $\widehat H_*$ the completion of $H_*$, we have
+\[
+ u\widehat H_*\subset\widehat H_r\subset u^{-1}\widehat H_*.
+\]
+In fact the two regular canonical lattices of $N$ have residue zero and their completions are trivial in the chosen formal horizontal coordinates. The submodule $\widehat H_r/u\widehat H_*$ in $u^{-1}\widehat H_*/u\widehat H_*$ is thus specified by finite jets. The natural map from $u^{-1}H_*/uH_*$ to this latter module is an isomorphism (both are supported at zero, killed by $u^2$). Take the inverse image of the specified submodule in $u^{-1}H_*$. It is a coherent algebraic lattice $H_r$ of full rank, locally free because it is torsion-free over the smooth curve, and agrees with $H_*$ away from zero. Its completion is exactly $\widehat H_r$. The operation $u^2\nabla_{\partial_u}$ preserves $\widehat H_r$, since the exponential terms are constant after multiplying by $u^2$ and the regular terms preserve the respective lattices after multiplying by $u$. This implies preservation of $H_r$ by completion and the unchanged lattice away from zero. The pole order remains at most two, and the regular singularity at infinity of the localized connection is unchanged. The construction gives exponential type by design.
+
+\textit{Step 5: Purity of the modified lattice.} At $r=0$ both regular lattice modifications are identical, so $H_0$ is the tensor of $H_N$ with the regular lattice defined by $K_0$ (the latter is given algebraically by the same two monomial generators). Equality follows by their identical completions and agreement away from zero. Their reflected-conjugate gluings are both trivial, hence the tensor-product gluing is trivial as well.
+
+The square root in Step 3 has a holomorphic branch near $r=0$ in a complex disk, giving two distinct holomorphic line families $L_r,L_r^-$ there; the relation $L_r^-=\overline{L_r}$ is used only on its real diameter. The modified lattices form a holomorphic family. To see local freeness explicitly near zero, choose a matrix for the fixed formal splitting of $\widehat H_*$ and truncate its power series to degree one. It is invertible near zero and agrees with the formal matrix modulo $u^2$. Multiply it by the invertible line-basis matrices in each block, and scale the four resulting columns by $u^{-1},u,u^{-1},u$. These columns generate the prescribed lattice since their images agree in $u^{-1}\widehat H_*/u\widehat H_*$. They give holomorphic local frames of the lattice family (as sections of a meromorphic ambient bundle). This uses only finite jets, not convergence of a formal normalizing series.
+
+Glue over an annulus with the fixed real structure of $M$, using $H_r$ on the inside and the reflected conjugate of $H_{\bar r}$ on the outside. Conjugation of the antiholomorphic parameter makes the latter a holomorphic family over the same disk. Away from zero the underlying connection and real identification are independent of $r$, so the gluing gives a holomorphic family $\mathcal T_r$ of bundles on $\mathbb P^1$, restricting for real $r$ to the required purity gluing. At $r=0$ it is trivial. The degree is locally constant, hence zero; upper semicontinuity of $h^0(\mathcal T_r(-1))$ for this proper holomorphic family \cite{grauert} gives vanishing in some neighborhood of zero. By the splitting theorem for bundles on $\mathbb P^1$, writing $\mathcal T_r=\bigoplus_j\OO(d_j)$, that vanishing implies $d_j\le 0$ for each $j$. Since $\sum_j d_j=0$, every $d_j=0$. Consequently there exists $\epsilon>0$ such that both triples $(H_r,\nabla,E)$ and $(H_r,\nabla,E')$ are pure for every real rational $0<|r|<\epsilon$ (reduce $\epsilon$ to satisfy Step 3). This is an existence argument; it does not supply an effective numerical value for $\epsilon$.
+
+\textit{Step 6: Failure of a common comparison.} Fix any such nonzero rational $r$. If a full isomorphism exists, Step 1 says its localized map is $\id\otimes A$. Rationality means $A\Q^2=g\Q^2$. In particular $A$ is a real matrix, because the images of the two standard rational basis vectors lie in $\R^2$. Preservation of the formal lattice at the first exponent implies $A L_0=L_0$ by taking the leading coefficient of $uK_0$ modulo $u$. The second exponent similarly gives $A L_r=L_r$. By reality, $A$ preserves their conjugate lines too. All four lines are distinct: the first pair has eigenvalues of real part zero, the second pair real part $\alpha r/2\ne0$, and each pair consists of two distinct conjugates. Alternatively, write $A=\begin{pmatrix}x&y\\z&w\end{pmatrix}$. Preservation of a line $\C(\lambda,1)$ gives $z\lambda^2+(w-x)\lambda-y=0$. The four distinct roots force this polynomial to vanish identically, so $z=y=0$ and $w=x$. This checks the stabilizer directly without relying on a choice of sector gauge. Hence $A=aI_2$ for a nonzero real $a$. The equality $a\Q^2=g\Q^2$ would imply both $a\Q=\Q$ and $a\Q=\alpha\Q$, forcing $a\in\Q^*$ and $a/\alpha\in\Q^*$, impossible since $\alpha=\sqrt2$. This rules out a simultaneous isomorphism. The independent regular comparisons are $h_0$ and $h_r$ from Step 3. All three assertions follow.
+\end{proof}
+
+\begin{remark}
+The obstruction is not failure of a rational form to exist on the complex Stokes data; both rational forms exist and are isomorphic. It is failure of the intersection in \eqref{eq:coset}. The example keeps the entire de Rham lattice fixed. We assert purity, not polarizability. The next proposition proves that these examples are not polarizable in the real weight-zero sense. No geometric mirror pair is constructed. The holomorphic family of lattices in Step 5 is used only to establish openness of opposedness; it is not asserted to be a KKP variation over a complex parameter domain (which would additionally require transversality).
+\end{remark}
+
+\begin{proposition}\label{prop:nopair}
+For either $b=1$ or $b=2$, and for the nonzero small rational parameters in Theorem~\ref{thm:four}, neither rank-four object admits a nondegenerate real weight-zero $\iota$-symmetric flat pairing regular on its lattice, where $\iota(u)=-u$. In particular neither admits a weight-zero polarization in the sense of \cite[\S3.8]{sabbah}.
+\end{proposition}
+\begin{proof}
+Let $P_N$ be the real nondegenerate weight-zero pairing of the base object provided by the positivity theorem. In particular it is $\iota$-symmetric. On $M=N[u^{-1}]\otimes V$ use the reference pairing $P_*=P_N\otimes I_2$ on the localized object. Composing any flat pairing with the inverse of this reference duality identifies it with a horizontal endomorphism of $M$. The block calculation in Step 1, including noninvertible maps, implies that every such pairing is $P_N\otimes B$ for a constant $2\times2$ matrix $B$. Realness for either real system (they coincide) makes $B$ real; $\iota$-symmetry makes $B$ symmetric.
+
+In the formal horizontal coordinates after removing the exponential twists, $P_N$ pairs equal exponential labels by nonzero constants. Indeed a horizontal pairing between unequal labels would give a horizontal formal map between distinct exponential factors, which is zero, and on equal labels the opposite exponential terms cancel and the residue-zero flat pairing is constant. Invertibility makes each constant nonzero. For each label, regularity on $K_t$ and its pullback by $\iota$, for $t=0,r$, now implies $B(v_t,v_t)=0$ with $v_t=(\lambda_t^+,1)$: the coefficient of $u^{-2}$ in the pairing of the two $u^{-1}v_t$ generators is the negative of this number times the nonzero base constant. Because $B$ is real, the conjugate line is isotropic too. The polynomial $B_{11}\lambda^2+2B_{12}\lambda+B_{22}$ thus has the four distinct roots calculated in Step 6. It vanishes identically, so $B=0$. This rules out even a nonzero real symmetric regular pairing, without using positivity. In particular adding polarization as a hypothesis would exclude these examples. The argument does not rule out a pairing without the real or symmetry requirement.
+\end{proof}
+
+\begin{proposition}\label{prop:geomexclude}
+The original $b=1$ example cannot be the quantum connection of an ordinary smooth projective variety in KKP's normalization, regardless of lattice or rational form. The $b=2$ variant meets the ungraded eigenvalue test, but cannot be the even-cohomology quantum connection of a connected smooth Fano variety.
+\end{proposition}
+\begin{proof}
+For the base Stokes data the monodromy is
+\[
+ S_b^{-1}S_b^T=\begin{pmatrix}1&b\\-b&1-b^2\end{pmatrix},\qquad
+ \det(xI-S_b^{-1}S_b^T)=x^2-(2-b^2)x+1.
+\]
+The rank-four monodromy is its tensor with $I_2$, unaffected by the lattice modification. For $b=1$ the eigenvalues are primitive sixth roots. For the ordinary quantum connection of \cite[\S3.1]{kkp}, the logarithmic residue at infinity, in the coordinate $v=1/u$, is $-\mathrm{Gr}$, with $\mathrm{Gr}|_{H^k}=(k-d)/2$ for complex dimension $d$. Even in the resonant case the monodromy eigenvalues are therefore $(-1)^{k-d}$; reversing loop orientation does not alter them. Thus the $b=1$ eigenvalues are impossible. KKP parity zero has eigenvalue $+1$ and parity one has eigenvalue $-1$.
+
+For $b=2$ the base has characteristic polynomial $(x+1)^2$, and its sum with $I$ is nonzero with square zero. The rank-four example has two Jordan blocks of size two at eigenvalue $-1$ (so parity would have to be shifted to one for the KKP quantum comparison). For a connected smooth Fano variety the rank of even cohomology is at least $d+1$, since the powers of its ample first Chern class through degree $2d$ are nonzero. In rank four, $d\le3$; the eigenvalue $-1$ on even cohomology requires $d$ odd. Dimension one has even rank two, leaving $d=3$. The canonical fundamental solution at infinity, or \cite[(21)]{iritani}, gives the monodromy on the Gamma-framed even fiber as multiplication by $(-1)^d\exp(c_1(X))$ in unscaled rational Chern-character coordinates (the opposite loop uses the inverse). Hard Lefschetz gives $c_1(X)^3\ne0$, so the nilpotency index of the monodromy plus identity is four, rather than two. Hence the variant also fails this Fano realization test. We do not claim to exclude every non-Fano or orbifold realization of the variant by monodromy alone.
+\end{proof}
+
+\section{A polarized rank-three test: monodromy is insufficient}
+\begin{theorem}\label{thm:three}
+Fix three distinct exponential labels and a generic sector ordering. There are infinitely many pairwise nonisomorphic pure polarized rational nc-Hodge structures of rank three with the same rank-one formal lattice factors, including the rational graded structures, and the same conjugacy class of total rational monodromy. The differences persist after forgetting rationality and polarization.
+\end{theorem}
+\begin{proof}
+For positive rational $a,b$ satisfying $a^2+b^2=1$, take the transitions
+\[
+ \Sigma(a,b)=\begin{pmatrix}1&0&0\\a&1&0\\0&b&1\end{pmatrix},
+ \qquad \Sigma'=\Sigma^T.
+\]
+Use the canonical lattice of the positivity theorem. The characteristic polynomial of $\Sigma+\Sigma^T$ is $(x-2)((x-2)^2-a^2-b^2)$, giving positive eigenvalues $1,2,3$. Each diagonal block is $1$. Thus the construction in \cite[\S4]{sabbah} gives the required pure polarized rational object. Every formal factor has trivial regular monodromy and the same residue-zero lattice.
+
+The total monodromy is
+\[
+ M=\Sigma^{-1}\Sigma^T=
+ \begin{pmatrix}
+ 1&a&0\\ -a&1-a^2&b\\ ab&a^2b-b&1-b^2
+ \end{pmatrix}.
+\]
+It has determinant $1$ and trace $2$. Moreover $M^T=\Sigma\Sigma^{-T}$, so $\Sigma^{-1}M^T\Sigma=M^{-1}$, and $\operatorname{tr}(M^{-1})=2$. The characteristic polynomial is therefore $x^3-2x^2+2x-1=(x-1)(x^2-x+1)$, squarefree. The minimal polynomial equals it, so rational canonical form gives the same rational conjugacy class for every pair. In particular the monodromy has order six.
+
+Suppose the complex Stokes objects for $(a,b)$ and $(a',b')$ were isomorphic. Their diagonal blocks are identities, hence a block-diagonal pair of morphisms is represented by the same nonzero scalars $d_1,d_2,d_3$ in the two sectors. The two off-diagonal equations for the first edge are $d_2 a=a'd_1$ and $d_1 a=a'd_2$. Multiplication and cancellation gives $a^2=a'^2$; similarly $b^2=b'^2$. Positivity gives $a=a'$ and $b=b'$. The labels are fixed, so no permutation changes this conclusion. There are infinitely many pairs, for example $a=2t/(1+t^2)$, $b=(1-t^2)/(1+t^2)$ for rational $0<t<1$. Hence the distinct objects cannot be recovered from total monodromy and formal factors, even with purity and polarization.
+\end{proof}
+\begin{remark}
+Unlike Theorem~\ref{thm:four}, the complex localized connections in this example differ. This is a separate obstruction, illustrating the loss when full Stokes data are replaced by the total monodromy conjugacy class. Its primitive sixth-root eigenvalues also exclude an ordinary quantum realization by the residue argument of Proposition~\ref{prop:geomexclude}.
+\end{remark}
+
+\begin{corollary}\label{cor:norat}
+There is a pure polarized \emph{real} exponential-type rank-three structure with rationalizable total monodromy, and trivial regular graded monodromies, whose complex Stokes object has no rational form at all.
+\end{corollary}
+\begin{proof}
+Use the matrices of Theorem~\ref{thm:three} with positive real $a,b$, $a^2=\sqrt{2}/2$, $b^2=1-a^2$. The positivity theorem applies over $\R$, and the determinant and trace calculation is unchanged. Over $\R$ the total monodromy is conjugate to the companion matrix of $x^3-2x^2+2x-1$, because this squarefree polynomial is also its minimal polynomial. This supplies a rational form of the unfiltered local system. If the Stokes object had a rational form, choose rational bases in the split sectors. Its diagonal transitions are nonzero rational scalars; use a rational block-diagonal change of bases to normalize the first diagonal to identity. The second diagonal is then also identity, since every regular graded monodromy is trivial. In these normalized bases the product of the two opposed off-diagonal entries on the first edge is rational. This product is invariant under all remaining complex block-diagonal changes of bases, by the two scalar intertwining equations in the proof of Theorem~\ref{thm:three}. Its value is $a^2=\sqrt{2}/2$, a contradiction. Thus even existence of a rational Stokes form is strictly stronger than rationalizability of total monodromy. The real example is not asserted to be a rational nc-Hodge structure.
+\end{proof}
+
+\section{A geometric route: rational anchors and monodromy}
+The preceding statements suggest separating the analytic comparison from the rational normalization. The following conditional argument uses the same principle as the line-bundle generation in Iritani's integral mirror theorem \cite[\S4.3.1]{iritani}, but quantifies the number of orbit generators needed for divisor monodromy alone.
+
+\begin{proposition}\label{prop:anchor}
+Let $F$ be a single-valued complex horizontal isomorphism over a connected parameter domain (with the irregular variable punctured) which preserves the chosen lattices at zero. Suppose $A_{\Q}$ and $B_{\Q}$ are embedded rational flat local systems of full rank, and $B_{\Q}$ satisfies Stokes rationality. At a basepoint let $v_1,\ldots,v_m\in A_{\Q}$ satisfy $F(v_j)\in B_{\Q}$. If their orbits under a subgroup of the monodromy of the punctured domain (parameter and/or $u$ monodromy) span the rational fiber of $A_{\Q}$, then $F$ identifies the rational local systems and Stokes filtrations throughout the domain. In particular $A_{\Q}$ satisfies Stokes rationality.
+\end{proposition}
+\begin{proof}
+The intersection $A_{\Q}\cap F^{-1}(B_{\Q})$ at the basepoint is a rational vector space invariant under the specified monodromy because the two rational systems are flat and $F$ is equivariant. It contains all orbit generators, thus all of $A_{\Q}$. Equality with $F^{-1}(B_{\Q})$ follows from equal rational rank. Horizontal transport gives equality on the connected domain. At every fiber a lattice-preserving horizontal isomorphism induces the same exponential growth filtration: a holomorphic invertible bundle map at zero changes norms by bounded factors in local frames (a meromorphic map would change only polynomial factors). The rational Stokes filtration on $B_{\Q}$ therefore transports to $A_{\Q}$ and is preserved by $F$.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+Let $X$ be smooth projective, $D_1,\ldots,D_k$ rational divisor classes, and $V_X=H^{\mathrm{even}}(X,\Q)$. Suppose the A-side rational flat fiber is identified via the Gamma framing and rational Chern character with $V_X$, and the available large-radius monodromies act by multiplication by $\exp(\pm D_i)$ (for line-bundle monodromy see \cite[Proposition 2.10(ii)]{iritani}). Put $R=\Q[D_1,\ldots,D_k]\subset H^{\mathrm{even}}(X,\Q)$ and $\mathfrak m=(D_1,\ldots,D_k)\subset R$. The minimum number of vectors whose divisor-monodromy orbits span $V_X$ over $\Q$ equals
+\[
+ m_X=\dim_{\Q} V_X/\mathfrak m V_X.
+\]
+Thus, conditional on a complex comparison as in Proposition~\ref{prop:anchor}, it suffices to verify its rationality on $m_X$ suitably chosen flat sections. This is the minimum for this orbit-generation method, not a lower bound on all possible proof strategies.
+\end{proposition}
+\begin{proof}
+All divisor operators are nilpotent and commute, since they increase cohomological degree and the cohomology vanishes above twice the dimension. Their exponentials and logarithms are finite polynomials with rational coefficients. In particular $\log(\exp(\pm D_i))=\pm D_i$ as endomorphisms of $V_X$. The rational algebra generated by these monodromy operators is therefore exactly the multiplication algebra of $R$, with the inverses also in this algebra. The orbit span of a set of vectors is its $R$-submodule. If it generates $V_X$, its images must span $V_X/\mathfrak m V_X$ because $R/\mathfrak m=\Q$. Conversely choose vectors whose images form a basis of this quotient and let $W$ be their generated submodule. Then $V_X/W=\mathfrak m(V_X/W)$. Iterating this equality and using nilpotence of $\mathfrak m$ gives $V_X/W=0$. The claimed minimum follows.
+\end{proof}
+
+\begin{proposition}\label{prop:fano-count}
+For a connected smooth Fano threefold $X$ of Picard rank $\rho$, the minimum in Proposition~\ref{prop:count} is one if all independent divisor loops are available, but is $\rho$ if only the monodromy for a single ample divisor is available. The latter also holds for $u$-monodromy alone in the Gamma framing.
+\end{proposition}
+\begin{proof}
+Kodaira vanishing and the Lefschetz $(1,1)$ theorem identify $H^2(X,\Q)$ with the rational divisor span; hard Lefschetz identifies it with $H^4(X,\Q)$ by multiplication by an ample class $A$. Also $A^3\ne0$ generates $H^6(X,\Q)$. Thus all of even cohomology is generated by divisors, and for full divisor monodromy the quotient is generated by $1$. For a single ample class, multiplication on $H^0,H^2,H^4$ has respective ranks $1,\rho,1$. Since $\dim H^{\mathrm{even}}=2+2\rho$, the dimension of the quotient by its image is $\rho$. Apply Proposition~\ref{prop:count}. For $u$-monodromy, \cite[(19), (21), (24)]{iritani} shows that on unscaled rational Chern-character coordinates the transformation is multiplication by $(-1)^3\exp(c_1(X))$ for the positive loop. The scalar sign has no effect on orbit spans, and the finite logarithm of the unipotent part gives multiplication by $c_1(X)$, which is ample. The same count follows.
+\end{proof}
+
+Thus one cannot use a single anticanonical parameter loop to propagate just the structure-sheaf class on a Fano threefold of Picard rank greater than one. The statements concern the even sector only, not the entire nc-Hodge structure including odd cohomology.
+
+\subsection{A cyclic extremal Stokes line: no period identity needed up to scalar}
+\begin{theorem}\label{thm:cyclicline}
+Let a complex connection on the punctured $u$-line have a rational full flat form $A_{\Q}$, not assumed Stokes rational, and a one-dimensional complex step $L$ of its growth-defined Stokes filtration in some direction. Suppose $L=\C v$ with $v\in A_{\Q}\setminus\{0\}$, and the orbit of $v$ under total $u$-monodromy spans $A_{\Q}$. If the same localized complex connection admits any rational Stokes form $B_{\Q}$, then $B_{\Q}=cA_{\Q}$ for a nonzero complex scalar $c$. In particular $A_{\Q}$ is Stokes rational. More generally, if the rational Stokes form belongs to another connection and $F$ is a complex lattice-preserving horizontal isomorphism, a scalar multiple of $F$ identifies the rational systems and the lattices.
+\end{theorem}
+\begin{proof}
+Transport the second connection and its rational form to the first using $F$ if necessary. Stokes rationality gives $L\cap B_{\Q}=\Q w$ for some nonzero $w=cv$. Both systems are invariant under total monodromy $T$. Therefore every $cT^jv=T^jw$ lies in $B_{\Q}$. Their rational span is $cA_{\Q}$, and equality follows from equal rational dimension. A common scalar preserves all complex Stokes subspaces, so the Stokes rationality of $B_{\Q}$ gives that of $A_{\Q}$. In the comparison formulation, choose the scalar $c$ in the transported connection; $cF$ is still horizontal and lattice preserving, and carries $A_{\Q}$ to the original $B_{\Q}$. No canonical normalization, polarization or integral-lattice identification is claimed; in particular a scalar need not preserve a specified pairing.
+\end{proof}
+
+\begin{theorem}\label{thm:gamma}
+Let $X$ be a connected smooth Fano variety with $H^{\mathrm{even}}(X,\Q)=\Q[c_1(X)]$. At a small quantum fiber with the standard Gamma framing of \cite{iritani,ggi}, assume Property O and Gamma conjecture I in the form of \cite[Proposition 3.3.1 and Definition 3.4.2]{ggi}. Suppose the even quantum connection is of exponential type. Then its Gamma rational structure satisfies Stokes rationality if and only if its localized complex connection admits a rational Stokes form. In particular a complex lattice-preserving comparison with a B-model having rational Stokes data can be upgraded to a rational comparison after scalar normalization. If a single-valued horizontal complex comparison of the families is given on a connected domain containing that fiber, the same scalar normalizes it over the entire domain. No monodromy loop in the parameter direction is needed to obtain the normalization at this fiber.
+\end{theorem}
+\begin{proof}
+Write $h=c_1(X)$ and $d=\dim X$. In the even Gamma framing, a rational class $a\in H^{\mathrm{even}}(X,\Q)$ corresponds to the flat section with constant cohomology input $\widehat\Gamma_X (2\pi i)^{\deg/2}a$ in the fundamental solution of \cite[(3.4.1)]{ggi}. In particular $1$ maps to $v=\Phi(\widehat\Gamma_X)$, the structure-sheaf section, with the same scalar conventions. By Property O the distinguished real eigenvalue $T$ of quantum multiplication by $c_1$ is simple and strictly maximal in real part. Proposition 3.3.1 of \cite{ggi} identifies the most rapidly decaying line along the positive ray as the one-dimensional space of sections with $e^{T/u}s(u)$ of at most polynomial growth. It is the lowest step of the exponential Stokes filtration for that ray. The strict separation of this exponential label means that the step is well-defined on a small interval of directions even if other labels have Stokes ties there. Gamma conjecture I identifies that line with $\C v$. This uses the actual Gamma-framed flat section, not merely a numerical equality of Hodge invariants.
+
+In the canonical cohomology framing at infinity $u$-monodromy is $\exp(-2\pi i\mu)\exp(2\pi i h\smile)$ by \cite[(21)]{iritani}. On even cohomology the first factor is $(-1)^d$. Conjugating the second by $(2\pi i)^{\deg/2}$ replaces $2\pi i h\smile$ by $h\smile$, and the Gamma class commutes with cup multiplication. Hence the action in the rational $a$-coordinates is $(-1)^d\exp(h\smile)$. The orbit of $1$ spans the algebra $\Q[h]$, since the finite logarithm recovers $h$ from the unipotent part. Thus $v$ is cyclic under $u$-monodromy alone. Apply Theorem~\ref{thm:cyclicline}; the reverse implication is immediate. The resulting scalar comparison preserves the lattice if $F$ did. For an existing family comparison, horizontality of both rational local systems extends equality at one basepoint to the connected domain. Rationality of every fiberwise Stokes filtration follows from the transported B-model filtration, and opposedness is transported as well if the B-model is pure. Transversality, when required, is inherited from the assumed family comparison.
+\end{proof}
+
+For a smooth Fano threefold of Picard rank one the cohomological hypothesis is automatic by Proposition~\ref{prop:fano-count}. The four iterates of the structure-sheaf class already form a rational basis: ignoring the harmless signs, their coordinates in $1,h,h^2,h^3$ are $e^{jh}$ for $j=0,1,2,3$. The determinant of the matrix $(j^k/k!)_{0\le k,j\le3}$ is $\prod_{0\le i<j\le3}(j-i)/(0!1!2!3!)=1$. Golyshev--Zagier \cite{gz} prove the first Gamma conjecture for the 17 Picard-rank-one Fano threefold deformation classes. To invoke Theorem~\ref{thm:gamma} in a particular comparison, the precise Property O/asymptotic hypotheses and the matching normalization and domain must still be checked. In particular a comparison of a regularized scalar Picard--Fuchs equation alone is not a comparison of the localized irregular connection or its lattice.
+
+The method builds on the monodromy and Stokes arguments for projective spaces in \cite[Proposition 3.1]{kkp}, the Gamma asymptotic line of \cite{ggi}, and the line-bundle propagation in \cite[\S4.3.1]{iritani}. The last source proves an integral comparison in its toric setting by first comparing the actual central charges and then using monodromy and the pairings. Our implication is only about rational isomorphism up to an arbitrary scalar, and trades the explicit central-charge normalization for a common rational extremal line with a cyclic $u$-monodromy orbit. It is not a replacement for Iritani's integral theorem. Gamma conjecture I by itself does not establish existence of a rational Stokes form: rationalizable total monodromy is not sufficient (Corollary~\ref{cor:norat}). For higher Picard rank, the fastest line alone is not cyclic for the single $u$-loop, as quantified above; more loops or additional rational anchors are needed.
+
+\section{Relation to existing results and limitations}
+The numerical results of Cheltsov--Przyjalkowski \cite{cp} and Harder--Lee \cite{hl} do not compare the objects in Theorem~\ref{thm:four}. Iritani's toric comparison \cite{iritani} is a model for the stronger task: the integral structure is part of the theorem under its hypotheses, not an inference from matching ranks. The Calabi--Yau homological mirror symmetry to curve-count comparison of Ganatra--Perutz--Sheridan \cite{gps} supplies comparisons of variations under its own hypotheses; rational Stokes and lattice compatibility must still be checked in the intended setting. Recent work on Gamma conjectures includes toric counterexamples to the original Gamma conjecture I and a modification \cite{gamma}, and results for Milnor hypersurfaces \cite{milnor}. Neither is a counterexample to, or general proof of, the full KKP comparison. Fukaya's recent preprint \cite[\S5]{fukaya} explicitly discusses the distinction between rational structures and compatibility with Stokes forms; this reinforces the need to identify the geometric rational structure rather than posit it.
+
+The abstract reductions use established irregular Riemann--Hilbert theory and finite-jet lattice reconstruction. The explicit constructions specialize these tools, including the positivity theorem; no priority is asserted. The rank-four example is existential in a small real rational parameter, without an effective bound for that parameter. Proposition~\ref{prop:nopair} excludes a real compatible weight-zero symmetric pairing, and Proposition~\ref{prop:geomexclude} gives a direct quantum-monodromy exclusion. These are abstract examples, not geometric counterexamples. The rank-three rational examples are polarized but change the localized connection. Corollary~\ref{cor:norat} uses real, not rational, Stokes data and proves nonexistence of a rational form despite rationalizable total monodromy. The multiplicity-one theorem requires rational Stokes data on both sides and is a fiberwise existence statement. Proposition~\ref{prop:anchor} requires an actual equivariant comparison and actual rational anchors; it does not establish either. The classification and Stokes matrix technology, the positivity construction, rigidity of trivial bundles, and the monodromy/Gamma framing are established results, as cited. Our explicit specializations and implications are not asserted to be novel in the priority sense; a targeted literature check is not an exhaustive priority search.
+
+The remaining geometric problem is to construct a common analytic/lattice comparison for the specified mirror families and establish its rationality, including the Stokes couplings between repeated exponential factors. For the Picard-rank-one Fano threefold even sector satisfying the hypotheses of Theorem~\ref{thm:gamma}, the remaining task is specifically to construct a single-valued complex irregular connection comparison with the correct rational Betti model and prove that it preserves the lattices (including at repeated exponential labels). The rationality step then follows up to scalar. For higher Picard rank or odd cohomology the cyclicity issue remains. An explicit comparison on a non-toric compactified Landau--Ginzburg model must verify the full Brieskorn lattice, not just a scalar regularized period, and identify the base domain and mirror map. No full prize solution is claimed.
+
+\paragraph{AI assistance.} This note was developed and drafted with substantial assistance from ChatGPT (GPT-6.2), including proof design, literature search, LaTeX preparation, and a subsequent skeptical AI recheck and revision. The latter is not independent human peer review. It has not been independently peer reviewed. The two email addresses above are the contact byline; no claim of priority or submission to the prize is made.
+
+\begin{thebibliography}{99}\small
+\bibitem{kkp} L. Katzarkov, M. Kontsevich and T. Pantev, \emph{Hodge theoretic aspects of mirror symmetry}, Proc. Sympos. Pure Math. \textbf{78} (2008), 87--174. \url{https://arxiv.org/abs/0806.0107}.
+\bibitem{sabbah} C. Sabbah, \emph{Non-commutative Hodge structures}, Ann. Inst. Fourier \textbf{61} (2011), 2681--2717. \url{https://doi.org/10.5802/aif.2790}.
+\bibitem{hs} C. Hertling and C. Sabbah, \emph{Examples of non-commutative Hodge structures}, J. Inst. Math. Jussieu \textbf{10} (2011), 635--674. \url{https://arxiv.org/abs/0912.2754}.
+\bibitem{grauert} H. Grauert, \emph{Ein Theorem der analytischen Garbentheorie und die Modulr\"aume komplexer Strukturen}, Publ. Math. IH\'ES \textbf{5} (1960), 5--64. \url{https://doi.org/10.1007/BF02684746}.
+\bibitem{iritani} H. Iritani, \emph{An integral structure in quantum cohomology and mirror symmetry for toric orbifolds}, Adv. Math. \textbf{222} (2009), 1016--1079. \url{https://arxiv.org/abs/0903.1463}.
+\bibitem{ggi} S. Galkin, V. Golyshev and H. Iritani, \emph{Gamma classes and quantum cohomology of Fano manifolds: Gamma conjectures}, Duke Math. J. \textbf{165} (2016), 2005--2077. \url{https://arxiv.org/abs/1404.6407}.
+\bibitem{gz} V. Golyshev and D. Zagier, \emph{Proof of the gamma conjecture for Fano 3-folds of Picard rank one}, Izv. Math. \textbf{80} (2016), 24--49. \url{https://doi.org/10.4213/im8343}.
+\bibitem{cp} I. Cheltsov and V. Przyjalkowski, \emph{Katzarkov--Kontsevich--Pantev Conjecture for Fano threefolds}, Proc. Steklov Inst. Math. \textbf{328} (2025), 1--156. \url{https://arxiv.org/abs/1809.09218}.
+\bibitem{hl} A. Harder and S. Lee, \emph{Irregular Hodge numbers of stacky Clarke mirror pairs}, \url{https://arxiv.org/abs/2408.09016}.
+\bibitem{gps} S. Ganatra, T. Perutz and N. Sheridan, \emph{Mirror symmetry: from categories to curve counts}, \url{https://arxiv.org/abs/1510.03839}.
+\bibitem{gamma} S. Galkin, J. Hu, H. Iritani, H. Ke, C. Li and Z. Su, \emph{Revisiting Gamma conjecture I: counterexamples and modifications}, arXiv:2405.16979v4 (20 October 2026). \url{https://arxiv.org/abs/2405.16979v4}.
+\bibitem{milnor} J. Hu, H. Ke, C. Li and J. Song, \emph{Gamma conjectures for Milnor hypersurfaces}, arXiv:2610.31150 (2026). \url{https://arxiv.org/abs/2610.31150}.
+\bibitem{fukaya} K. Fukaya, \emph{Rationality and Galois symmetries in Open-closed Gromov-Witten-Floer theories}, arXiv:2612.16486 (10 December 2026). \url{https://arxiv.org/abs/2612.16486}.
+\bibitem{mathdb} MathDB, problem \#408863, Hodge-theoretic mirror symmetry conjecture (Katzarkov--Kontsevich--Pantev), accessed 12 December 2026. \url{https://mathdb.com/p/408863/hodge-theoretic-mirror-symmetry-conjecture-katzarkov-kontsev}.
+\bibitem{prize} The Justin Sun Prize, MathDB pilot register, JSP-001072, accessed 12 December 2026. \url{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}.
+\end{thebibliography}
+\end{document}
