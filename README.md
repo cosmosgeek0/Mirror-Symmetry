@@ -2,9 +2,9 @@
 
 ## Joint periods and primitive cohomology
 
-[Read the paper (PDF, 24 pages)](kkp_multi_anchor_primitive.pdf) · [LaTeX source](kkp_multi_anchor_primitive.tex)
+[Read the paper (PDF, 34 pages)](kkp_multi_anchor_primitive.pdf) · [LaTeX source](kkp_multi_anchor_primitive.tex)
 
-This paper extends the single-period method to systems of periods, treating the primitive sector of Fano threefolds under explicit geometric assumptions. The expanded manuscript investigates the role of geometric periods and identifies the extra data needed when an ordinary period misses a constituent.
+This paper extends the single-period method to systems of periods, treating the primitive sector of Fano threefolds under explicit geometric assumptions. For standard proper mirrors of smooth Fano complete-intersection threefolds in ordinary projective space, the paper compares rational lattices and Stokes data. It treats the unpolarized comparison and specifies the purity locus.
 
 ## Reconstruction from one scalar period
 
