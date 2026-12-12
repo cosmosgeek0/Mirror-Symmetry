@@ -2,9 +2,9 @@
 
 ## Joint periods and primitive cohomology
 
-[Read the paper (PDF, 63 pages)](kkp_multi_anchor_primitive.pdf) · [LaTeX source](kkp_multi_anchor_primitive.tex)
+[Read the paper (PDF, 87 pages)](kkp_multi_anchor_primitive.pdf) · [LaTeX source](kkp_multi_anchor_primitive.tex)
 
-The paper studies rational lattices and Stokes data for standard mirrors of Fano complete-intersection threefolds. The blow-up argument gives a local analytic comparison and specifies two attaching maps. A general geometric mirror construction realizing these maps remains open.
+The paper analyzes rational monodromy, analytic gluing and the degree of the global Hodge line in K3-type variations. The complete geometric comparison remains open.
 
 ## Reconstruction from one scalar period
 
